@@ -92,3 +92,27 @@ Central design-system repository is a proposal, not an existing dependency.
 Apply @sla-mega-navigation to the current application. Inspect existing routes and branding, propose appropriate contextual mega menu variants, and wait for approval before implementing. Preserve all existing functionality and follow GitHub-first AI credit governance.
 
 This is a portable specification, not an installed tool skill or deployed component.
+
+
+## 12. Global membership and certification CTA — adopted 27 November 2026
+Apply across **current and future SuccessLabs public GitHub Pages**, as a reusable cross-site capability (not duplicated hardcoded copy). Preserve all existing menus, routes, site branding and functional CTAs. This is an explicit user-approved rollout within Learning Township, and a reusable standard for other repositories.
+
+### Approved conversion destinations (exact)
+- Diamond Certification: https://hub.successlabsacademy.com/web/checkout/6acddf11e7fb7ec634b9b08a
+- Gold Certification: https://hub.successlabsacademy.com/web/checkout/6acdde57b1df6a998599d4c1
+- Silver Membership: https://hub.successlabsacademy.com/web/checkout/6acddceafab478f3ec7968de
+
+### Visual and journey pattern
+- Sirion.ai **inspired structural treatment** only (not copied assets/copyrighted code): compact lime-to-green conversion panel; a short mission-led headline, 3 independently clickable tier cards, subtle elevation/hover and an unambiguous arrow/icon.
+- Primary emphasis: Diamond. Secondary options: Gold, Silver. Do not hide tiers behind a modal or silently redirect.
+- Preferred default at end of learning experience before closing body; header/mega-navigation can also link to the same component where a shared layout exists. No obstruction, no autoplay, no floating screen takeover.
+- 3-column desktop and single-column mobile, keyboard focus, accessible semantics, contrast and reduced-motion support. Keep tight spacing and do not introduce horizontal scroll.
+- Set each link's exact approved URL and open safely in a separate tab. No pricing or outcome claims beyond what is verified and approved.
+
+### Architecture and rollout
+- Learning Township deployment source: [tools/cta/inject.py](https://github.com/nbnayak88/learning-township/blob/main/tools/cta/inject.py) invoked in [.github/workflows/jekyll-gh-pages.yml](https://github.com/nbnayak88/learning-township/blob/main/.github/workflows/jekyll-gh-pages.yml), AFTER gh-pages and main sources are merged and BEFORE uploading the Pages artifact.
+- Injector is idempotent and independently validates HTML markers and approved destinations; it changes the deployed artifact, not individual source files. Updating a future HTML page automatically includes the CTA on subsequent deployments.
+- Other GitHub repositories require a corresponding rollout to their own Pages build workflows; the learning-township workflow does not have access to deployments in other repositories. Cross-repository rollout should follow ProductOps 108 change governance.
+- Keep checkout URLs centralized in a configuration, env data or build component; use GitHub PR/change records before mass editing existing source files. Avoid external AI-generation services or consuming Lovable credits.
+- QA: all eligible HTML pages have one CTA; links are exact, focus is visible, mobile single-column, no navigation regression, site builds; verify GitHub Actions deployment completion and live public page before marking as deployed.
+- Invocation: **Apply @sla-global-certification-cta** and reuse the three-tier panel using the current stack. Do not alter unrelated navigation or content.
